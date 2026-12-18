@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call to Order &amp; Catering | Barbecue City, Kumasi</title>
+  <meta name="description" content="Call Barbecue City in Ayeduase Newsite, Kumasi to order or book catering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cstyle.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.htmll" class="logo">Barbecue <span>City</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html" aria-current="page">Catering &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Call to order</h1>
+        <p>Pickup, campus or hostel delivery, and event catering. Tap a button to call.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="callHeading">
+      <!-- .contact-layout is a CSS Grid: call buttons on the left, info on the right.
+           On phones the @media rule in cstyle.css stacks them into one column. -->
+      <div class="container contact-layout">
+
+        <!-- LEFT COLUMN: tap-to-call buttons -->
+        <div class="call-card">
+          <h2 id="callHeading">Tap to call</h2>
+          <p>Have your order ready. Check the <a href="menu.html">menu</a> for prices.</p>
+
+          <!--Buttons-->
+          <div class="call-buttons">
+            <a href="tel:+233543467024" class="btn btn-call">
+              <span class="call-label">Main order line</span>
+              <span class="call-number"><span aria-hidden="true">📞</span> Call 054 346 7024</span>
+            </a>
+            <a href="tel:+233247084437" class="btn btn-call btn-call-alt">
+              <span class="call-label">Other line</span>
+              <span class="call-number"><span aria-hidden="true">📞</span> Call 024 708 4437</span>
+            </a>
+            <a href="tel:+233504015432" class="btn btn-call btn-call-alt">
+              <span class="call-label">Other line</span>
+              <span class="call-number"><span aria-hidden="true">📞</span> Call 050 401 5432</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="info-card" aria-label="Location and opening hours">
+          <h2>Find us</h2>
+          <div class="map-note">
+            <p><strong>Ayeduase Newsite, Kumasi</strong></p>
+            <p>Near Pinamang Hostel / Queen Elizabeth Hostel, right off the KNUST Ayeduase gate road.</p>
+          </div>
+
+          <h2>Opening hours</h2>
+          <table class="hours-table">
+            <caption class="visually-hidden">Opening hours by day</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mon&ndash;Thu</th><td>10:30 AM &ndash; 9:00 PM</td></tr>
+              <tr><th scope="row">Friday</th><td>10:30 AM &ndash; 6:00 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:00 PM &ndash; 11:00 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>12:00 PM &ndash; 9:00 PM</td></tr>
+            </tbody>
+          </table>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ayeduase Newsite, Kumasi (near Pinamang Hostel / Queen Elizabeth Hostel)</p>
+    </div>
+  </footer>
+
+  <script src="form.js"></script>
+</body>
+</html>

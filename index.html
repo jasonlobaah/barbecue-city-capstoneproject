@@ -1,0 +1,158 @@
+ <!DOCTYPE html>
+<!-- lang="en" helps screen readers pick the right pronunciation -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This viewport tag is REQUIRED for @media queries to work on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barbecue City | Grill &amp; Fast Food, Ayeduase Newsite, Kumasi</title>
+  <meta name="description" content="Loaded fries, wings, fried rice and burgers in Ayeduase Newsite, Kumasi." />
+
+  <!-- Google Fonts: Outfit (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- The ONE external stylesheet shared by all three pages -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <!-- <header> holds the site identity and navigation, repeated on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Barbecue <span>City</span></a>
+
+      <!-- The button is hidden on desktop. script.js toggles it on mobile.
+           aria-expanded tells screen readers whether the menu is open. -->
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <!-- <nav> marks the main navigation links. aria-current marks the active page. -->
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Catering &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main> = the unique content of this page. Only one per page. -->
+  <main>
+
+    <!-- HERO: Flexbox puts text and image side by side (stacked on mobile) -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Grilled, loaded and fried to order.</h1>
+          <p>Loaded fries, wings, fried rice and burgers near Pinamang Hostel and Queen Elizabeth Hostel, Ayeduase Newsite, Kumasi.</p>
+          <div class="btn-row">
+            <a class="btn" href="menu.html">See the menu</a>
+            <a class="btn btn-outline" href="contact.html">Pre-order or cater</a>
+          </div>
+        </div>
+        <!-- .media wrapper gives a colored fallback box if the image file is missing -->
+        <div class="media hero-media">
+          <img src="images/loadedfries.jpg" alt="Plate of grilled chicken wings and loaded fries from Barbecue City" />
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY SPECIALS: each special is an independent piece of content, so <article> fits.
+         CSS Grid lays the three cards out in columns. -->
+    <section class="section specials" aria-labelledby="specialsHeading">
+      <div class="container">
+        <h2 id="specialsHeading">This week's specials</h2>
+        <div class="grid-3">
+          <article class="card special">
+            <h3>Tuesday Promo</h3>
+            <p>Wings &amp; Chips</p>
+            <p class="price">GH₵40&ndash;50</p>
+          </article>
+          <article class="card special">
+            <h3>Fully Loaded Thursday</h3>
+            <p>GH₵20 off all Loaded Fries</p>
+            <p class="price">Every Thursday</p>
+          </article>
+          <article class="card special">
+            <h3>Friday Special</h3>
+            <p>Fried Rice &amp; Wings</p>
+            <p class="price">GH₵50</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED DISHES -->
+    <section class="section featured" aria-labelledby="featuredHeading">
+      <div class="container">
+        <h2 id="featuredHeading">Customer favourites</h2>
+        <div class="grid-3">
+          <article class="card dish">
+            <div class="media"><img src="images/loadedfries.jpg" alt="Loaded fries topped with chicken and sauce" /></div>
+            <div class="card-body">
+              <h3>Loaded Fries</h3>
+              <p>Sweet potato or Irish fries, fully loaded.</p>
+              <p class="price">From GH₵80</p>
+            </div>
+          </article>
+          <article class="card dish">
+            <div class="media"><img src="images/fries.jpg" alt="Spicy chicken wings served with fries" /></div>
+            <div class="card-body">
+              <h3>Chicken Wings &amp; Fries</h3>
+              <p>Dry &amp; Spicy or Spicy BBQ.</p>
+              <p class="price">From GH₵60</p>
+            </div>
+          </article>
+          <article class="card dish">
+            <div class="media"><img src="images/download.jpg" alt="Fried rice served with crispy chicken wings" /></div>
+            <div class="card-body">
+              <h3>Fried Rice &amp; Wings</h3>
+              <p>A full plate for a hungry day.</p>
+              <p class="price">From GH₵80</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENING HOURS: a real data table, so <table> is the correct semantic choice -->
+    <section class="section hours" aria-labelledby="hoursHeading">
+      <div class="container hours-inner">
+        <div>
+          <h2 id="hoursHeading">Opening hours</h2>
+          <table class="hours-table">
+            <caption class="visually-hidden">Opening hours by day</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mon&ndash;Thu</th><td>10:30 AM &ndash; 9:00 PM</td></tr>
+              <tr><th scope="row">Friday</th><td>10:30 AM &ndash; 6:00 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:00 PM &ndash; 11:00 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>12:00 PM &ndash; 9:00 PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="call-box">
+          <h2>Call to order</h2>
+          <p><a href="tel:+233543467024">054 346 7024</a></p>
+          <p><a href="tel:+233247084437">024 708 4437</a></p>
+          <p><a href="tel:+233504015432">050 401 5432</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> closes the page: contact info and the required disclaimer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ayeduase Newsite, Kumasi (near Pinamang Hostel / Queen Elizabeth Hostel)</p>
+      <p class="disclaimer">Unofficial student capstone &amp; concept website demo. All menu items, prices, and photos belong to Barbecue City.</p>
+    </div>
+  </footer>
+
+  <!-- Script goes at the end of <body> so the HTML exists before JS runs -->
+  <script src="form.js"></script>
+</body>
+</html>

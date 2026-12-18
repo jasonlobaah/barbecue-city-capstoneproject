@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu | Barbecue City, Ayeduase Newsite, Kumasi</title>
+  <meta name="description" content="Full menu with prices: loaded fries, barbecue wings, fried rice, burgers and wraps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mstyle.css" />
+</head>
+<body>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Barbecue <span>City</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html" aria-current="page">Menu</a>
+        <a href="contact.html">Catering &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-title">
+      <div class="container">
+        <h1>Our menu</h1>
+        <p>Select your next wonderful meal from us.</p>
+      </div>
+    </section>
+
+    <!-- WEEKLY PROMOS: Grid puts the photo and the deals side by side (stacked on mobile) -->
+    <section class="section promos" aria-labelledby="promoHeading">
+      <div class="container promo-inner">
+        <div class="media">
+          <img src="images/promo.jpg" alt="Barbecue City weekly promo featuring wings, fries and fried rice" />
+        </div>
+        <div>
+          <h2 id="promoHeading">Weekly promos</h2>
+          <!-- Each deal is a self-contained piece of content, so <article> fits -->
+          <article class="card special">
+            <h3>Tuesday Promo</h3>
+            <p>Wings &amp; Chips</p>
+            <p class="price">GH₵40&ndash;50</p>
+          </article>
+          <article class="card special">
+            <h3>Fully Loaded Thursday</h3>
+            <p>GH₵20 off all Loaded Fries</p>
+          </article>
+          <article class="card special">
+            <h3>Friday Special</h3>
+            <p>Fried Rice &amp; Wings</p>
+            <p class="price">GH₵50</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL MENU -->
+    <section class="section" aria-labelledby="menuHeading">
+      <div class="container">
+        <h2 id="menuHeading">Pick your category</h2>
+
+        <div class="filter-bar" role="group" aria-label="Filter menu by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="loaded-fries" aria-pressed="false">Loaded Fries</button>
+          <button type="button" class="filter-btn" data-filter="fries-chicken" aria-pressed="false">Fries &amp; Chicken</button>
+          <button type="button" class="filter-btn" data-filter="fried-rice" aria-pressed="false">Fried Rice</button>
+          <button type="button" class="filter-btn" data-filter="burgers-wraps" aria-pressed="false">Burgers &amp; Wraps</button>
+        </div>
+
+        <!-- .menu-grid is a CSS Grid; each <article> is one dish group.
+             class="menu-card" is what the JavaScript selects. -->
+        <div class="menu-grid">
+
+          <article class="card menu-card" data-category="loaded-fries">
+            <div class="media">
+              <img src="images/loadedfries.jpg" alt="Loaded fries topped with chicken, beef and sauce" />
+            </div>
+            <div class="card-body">
+              <h3>Loaded Fries</h3>
+              <p>Choose sweet potato or Irish potato fries.</p>
+              <ul class="size-list">
+                <li><span>Chicken / Beef Loaded Fries</span><span class="price">GH₵80&ndash;90</span></li>
+                <li><span>Mix Loaded Fries (Chicken &amp; Beef)</span><span class="price">GH₵90&ndash;100</span></li>
+                <li><span>Pepperoni Loaded Fries</span><span class="price">GH₵90&ndash;100</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card menu-card" data-category="fries-chicken">
+            <div class="media">
+              <img src="images/fries.jpg" alt="Barbecue chicken wings served with a portion of fries" />
+            </div>
+            <div class="card-body">
+              <h3>Fries &amp; Barbecue Chicken Wings</h3>
+              <p>Flavours: Dry &amp; Spicy or Spicy Barbecue.</p>
+              <ul class="size-list">
+                <li><span>Small (6 pcs wings + fries)</span><span class="price">GH₵60&ndash;75</span></li>
+                <li><span>Medium (10 pcs wings + fries)</span><span class="price">GH₵85&ndash;95</span></li>
+                <li><span>XL Platter (20 pcs wings + fries)</span><span class="price">GH₵160&ndash;185</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Same category as the card above, so both show under "Fries & Chicken" -->
+          <article class="card menu-card" data-category="fries-chicken">
+            <div class="media">
+              <img src="images/images.jpg" alt="Plain grilled barbecue chicken pieces" />
+            </div>
+            <div class="card-body">
+              <h3>Plain Barbecue Chicken</h3>
+              <p>Wings only. Flavours: Dry &amp; Spicy or Spicy Barbecue.</p>
+              <ul class="size-list">
+                <li><span>6 pcs wings only</span><span class="price">GH₵50</span></li>
+                <li><span>10 pcs wings only</span><span class="price">GH₵75</span></li>
+                <li><span>20 pcs wings only</span><span class="price">GH₵145</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card menu-card" data-category="fried-rice">
+            <div class="media">
+              <img src="images/download.jpg" alt="Fried rice served with barbecue chicken wings" />
+            </div>
+            <div class="card-body">
+              <h3>Fried Rice &amp; Barbecue Wings</h3>
+              <ul class="size-list">
+                <li><span>Regular fried rice &amp; 6 pcs wings</span><span class="price">GH₵80</span></li>
+                <li><span>Large fried rice &amp; 10 pcs wings</span><span class="price">GH₵115</span></li>
+                <li><span>Assorted fried rice (chicken, beef &amp; sausage)</span><span class="price">GH₵80&ndash;95</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card menu-card" data-category="burgers-wraps">
+              <img src="images/burger.jpg" alt="Fried rice served with barbecue chicken wings" />
+            <div class="card-body">
+              <h3>Burgers &amp; Wraps</h3>
+              <ul class="size-list">
+                <li><span>Chicken or Beef Burger</span><span class="price">GH₵75</span></li>
+                <li><span>Double Cheese Burger</span><span class="price">GH₵95</span></li>
+                <li><span>Chicken or Beef Wrap</span><span class="price">GH₵60&ndash;75</span></li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+        <p><a class="btn" href="contact.html">Pre-order or request catering</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ayeduase Newsite, Kumasi (near Pinamang Hostel / Queen Elizabeth Hostel)</p>
+    </div>
+  </footer>
+
+  <script src="mform.js"></script>
+</body>
+</html>
