@@ -1,0 +1,141 @@
+/* ===== 1. DESIGN TOKENS =====
+   CSS variables: change a color here and it updates everywhere. */
+:root {
+  --orange: #FF5A00;
+  --orange-dark: #D94A00;
+  --white: #FFFFFF;
+  --offwhite: #FFF9F5;
+  --charcoal: #1E1E1E;
+  --muted: #5B5B5B;
+  --error: #B00020;
+  --radius: 14px;
+  --font-display: "Outfit", "Montserrat", Arial, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+/* ===== 2. RESET & BASE ===== */
+/* border-box makes width include padding, which keeps layouts predictable */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-body); color: var(--charcoal); background: var(--offwhite); line-height: 1.6; }
+h1, h2, h3, .logo { font-family: var(--font-display); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 .75em; }
+a { color: var(--orange-dark); }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
+.container { width: min(1100px, 92%); margin-inline: auto; }
+.section { padding: 3.5rem 0; }
+/* Hidden visually but still read by screen readers */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+/* ===== 4. HEADER & NAV (Flexbox) =====
+   Flexbox is ideal for one-dimensional rows: logo left, links right. */
+.site-header { background: var(--white); position: sticky; top: 0; z-index: 10; border-bottom: 3px solid var(--orange); }
+.header-inner { display: flex; justify-content: space-between; align-items: center; padding: .75rem 0; }
+.logo { font-size: 1.6rem; font-weight: 800; text-decoration: none; color: var(--charcoal); }
+.logo span { color: var(--orange); }
+.main-nav { display: flex; gap: .5rem; }
+.main-nav a { text-decoration: none; color: var(--charcoal); font-weight: 600; padding: .5rem .9rem; border-radius: 999px; }
+.main-nav a:hover { background: var(--offwhite); }
+.main-nav a[aria-current="page"] { background: var(--orange); color: var(--white); }
+
+/* Hamburger button: hidden on desktop, shown in the mobile @media block */
+.nav-toggle { display: none; background: none; border: 2px solid var(--charcoal); border-radius: 8px; padding: .5rem; cursor: pointer; }
+.nav-toggle .bar { display: block; width: 22px; height: 3px; background: var(--charcoal); margin: 4px 0; }
+
+/* ===== 5. BUTTONS ===== */
+.btn { display: inline-block; background: var(--orange); color: var(--white); font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border: 2px solid var(--orange); border-radius: 999px; cursor: pointer; font-size: 1rem; font-family: inherit; }
+.btn:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+.btn-outline { background: transparent; color: var(--orange-dark); }
+.btn-outline:hover { color: var(--white); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+
+/* ===== 6. IMAGES + FALLBACK =====
+   If an image file is missing, the .media box still shows an orange gradient
+   and the alt text, so the layout never looks broken. */
+.media { background: linear-gradient(135deg, #FFD9C2, #FF8A4D); border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
+.media img { width: 100%; height: 100%; object-fit: cover; color: var(--charcoal); font-size: .9rem; }
+
+/* ===== 7. HERO (Flexbox) ===== */
+.hero { background: var(--white); padding: 3rem 0; }
+.hero-inner { display: flex; align-items: center; gap: 2.5rem; }
+.hero-text, .hero-media { flex: 1; }
+
+/* ===== 8. CARDS & GRIDS (CSS Grid) =====
+   Grid is ideal for two-dimensional layouts. repeat(auto-fit, minmax()) makes
+   columns that wrap automatically as the screen narrows. */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card { background: var(--white); border-radius: var(--radius); border: 1px solid #F1DED2; overflow: hidden; }
+.card-body { padding: 1.1rem 1.25rem 1.4rem; }
+.price { color: var(--orange-dark); font-weight: 700; font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.special { padding: 1.5rem; border-left: 6px solid var(--orange); }
+.special h3 { margin-bottom: .25rem; }
+
+/* ===== 9. HOURS ===== */
+.hours-inner { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+.hours-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; }
+.hours-table th, .hours-table td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid #F1DED2; }
+.call-box { background: var(--orange); color: var(--white); border-radius: var(--radius); padding: 1.5rem; }
+.call-box a { color: var(--white); font-weight: 700; font-size: 1.2rem; }
+
+/* ===== 10. MENU PAGE (menu.html) ===== */
+.page-title { padding: 2.5rem 0 1rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+.filter-btn { background: var(--white); color: var(--charcoal); border: 2px solid var(--orange); border-radius: 999px; padding: .5rem 1.2rem; font-weight: 600; font-family: inherit; font-size: 1rem; cursor: pointer; }
+.filter-btn.active { background: var(--orange); color: var(--white); }
+/* JS adds .hidden to dishes that don't match the selected category */
+.hidden { display: none; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.size-list { list-style: none; padding: 0; margin: .75rem 0 0; }
+.size-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed #E8CDBB; }
+
+/* ===== 11. CONTACT PAGE & FORM (contact.html) ===== */
+.contact-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+.form-card, .info-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border: 1px solid #F1DED2; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.field input, .field select, .field textarea { width: 100%; padding: .7rem .8rem; border: 2px solid #D9C5B8; border-radius: 10px; font: inherit; background: var(--white); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--orange); outline: none; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--error); }
+/* Inline error text, filled in by script.js */
+.error-msg { color: var(--error); font-size: .88rem; min-height: 1.2em; margin: .25rem 0 0; }
+.order-summary { margin-top: 1.5rem; background: var(--offwhite); border: 2px dashed var(--orange); border-radius: var(--radius); padding: 1.25rem; }
+.order-summary dl { margin: 0 0 1rem; }
+.order-summary dt { font-weight: 700; }
+.order-summary dd { margin: 0 0 .6rem; }
+.map-note { background: #FFE3D1; border-radius: 10px; padding: 1rem; margin-top: 1rem; }
+
+/* ===== 11b. MENU PROMOS & PLACEHOLDER ===== */
+.promo-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.promo-inner .special { margin-bottom: 1rem; }
+
+/* Show the full promo flyer without cropping its edges */
+.promo-inner .media {
+  aspect-ratio: auto;
+  background: var(--white);
+}
+.promo-inner .media img {
+  height: auto;
+  object-fit: contain;
+}
+
+/* Used when a dish has no photo yet */
+.media-placeholder { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--charcoal); }
+
+/* ===== 12. FOOTER ===== */
+.site-footer { background: var(--charcoal); color: var(--white); padding: 2rem 0; margin-top: 2rem; text-align: center; }
+.disclaimer { font-size: .85rem; color: #CFCFCF; margin: 0; }
+
+/* ===== 13. RESPONSIVE (@media queries) =====
+   Rules inside apply ONLY when the screen is 768px wide or narrower. */
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }                 /* show the hamburger */
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--white); padding: 1rem 4%; border-bottom: 3px solid var(--orange); }
+  .main-nav.open { display: flex; }               /* script.js adds .open */
+  .hero-inner { flex-direction: column; }         /* stack hero text above image */
+  .hours-inner, .contact-layout, .promo-inner { grid-template-columns: 1fr; }  /* one column */
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
